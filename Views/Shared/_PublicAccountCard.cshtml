@@ -1,0 +1,24 @@
+@model PublicGameAccountCardVM
+<article class="overflow-hidden rounded-2xl border border-white/10 bg-white/[.04] shadow-xl shadow-black/20 backdrop-blur transition hover:-translate-y-1 hover:border-cyan-300/30">
+    <div class="relative aspect-[4/3] bg-white/5">
+        @if (!string.IsNullOrWhiteSpace(Model.ThumbnailUrl))
+        {
+            <img src="@Model.ThumbnailUrl" alt="@Model.Code" class="h-full w-full object-cover" />
+        }
+        @if (Model.IsHot)
+        {
+            <span class="absolute left-3 top-3 rounded-full bg-orange-500 px-3 py-1 text-xs font-black text-white">HOT</span>
+        }
+    </div>
+    <div class="p-4">
+        <div class="flex items-center justify-between gap-3">
+            <span class="text-xs font-bold uppercase text-cyan-300">@Model.CategoryName</span>
+            <span class="text-xs text-zinc-400">@Model.LoginType</span>
+        </div>
+        <h2 class="mt-2 text-xl font-black uppercase">@Model.Code</h2>
+        <div class="mt-4 flex items-center justify-between gap-3">
+            <span class="text-xl font-black text-cyan-200">@Model.Price.ToString("N0") d</span>
+            <a asp-controller="GameAccounts" asp-action="Details" asp-route-id="@Model.Id" class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-bold hover:bg-white/10">Xem acc</a>
+        </div>
+    </div>
+</article>

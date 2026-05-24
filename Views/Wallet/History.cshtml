@@ -1,0 +1,26 @@
+@model IEnumerable<CardTopUpRequest>
+@{
+    ViewData["Title"] = "Lich su nap the";
+}
+<section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="mb-6 flex items-center justify-between">
+        <div><p class="text-xs font-black uppercase tracking-[.24em] text-cyan-300">Wallet</p><h1 class="mt-2 text-3xl font-black">Lich su nap the</h1></div>
+        <a asp-action="TopUp" class="rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400 px-5 py-3 font-black">Nap moi</a>
+    </div>
+    <div class="overflow-x-auto rounded-2xl border border-white/10 bg-white/[.04]">
+        <table class="w-full min-w-[760px] text-left text-sm">
+            <thead class="border-b border-white/10 text-zinc-400"><tr><th class="p-4">Nha mang</th><th class="p-4">Menh gia</th><th class="p-4">Serial</th><th class="p-4">Ma the</th><th class="p-4">Trang thai</th><th class="p-4">Thoi gian</th></tr></thead>
+            <tbody class="divide-y divide-white/10">
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="p-4 font-bold">@item.Telco</td><td class="p-4 text-cyan-200">@item.DeclaredAmount.ToString("N0") d</td>
+                        <td class="p-4 text-zinc-400">@item.SerialMasked</td><td class="p-4 text-zinc-400">@item.PinMasked</td>
+                        <td class="p-4"><span class="rounded-full px-3 py-1 text-xs font-bold @(item.Status == "Approved" ? "bg-emerald-400/10 text-emerald-200" : item.Status == "Rejected" ? "bg-rose-400/10 text-rose-200" : "bg-amber-400/10 text-amber-200")">@item.Status</span></td>
+                        <td class="p-4 text-zinc-400">@item.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

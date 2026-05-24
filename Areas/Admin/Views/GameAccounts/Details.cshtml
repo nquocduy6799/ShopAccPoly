@@ -1,0 +1,41 @@
+@model AdminGameAccountDetailsVM
+@{
+    ViewData["Title"] = "Chi tiết acc game";
+    var account = Model.Account;
+}
+
+<section class="grid gap-5 xl:grid-cols-[1.1fr_.9fr]">
+    <div class="rounded-2xl border border-white/10 bg-white/[.04] p-4 shadow-2xl shadow-black/20 backdrop-blur">
+        @if (!string.IsNullOrWhiteSpace(account.ThumbnailUrl))
+        {
+            <img class="max-h-[460px] w-full rounded-2xl object-cover" src="@account.ThumbnailUrl" alt="@account.Title" />
+        }
+        <div class="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            @foreach (var image in account.Images.Where(image => !image.IsThumbnail))
+            {
+                <img src="@image.ImageUrl" alt="@account.Title" class="aspect-[4/3] w-full rounded-xl object-cover" />
+            }
+        </div>
+    </div>
+    <div class="rounded-2xl border border-white/10 bg-white/[.04] p-5 shadow-2xl shadow-black/20 backdrop-blur">
+        <p class="text-sm font-black uppercase tracking-[.18em] text-cyan-300">Mã số acc</p>
+        <h2 class="mt-2 text-3xl font-black uppercase">@account.Title</h2>
+        <dl class="mt-5 grid grid-cols-[130px_1fr] gap-3 text-sm">
+            <dt class="font-bold text-zinc-500">Game</dt><dd class="text-white">@account.GameCategory?.Name</dd>
+            <dt class="font-bold text-zinc-500">Tiền VND</dt><dd class="font-black text-cyan-200">@account.Price.ToString("N0") đ</dd>
+            <dt class="font-bold text-zinc-500">Tài khoản</dt><dd>@Model.AccountUsername</dd>
+            <dt class="font-bold text-zinc-500">Mật khẩu</dt><dd>@Model.AccountPassword</dd>
+            <dt class="font-bold text-zinc-500">Trạng thái</dt><dd>@(account.IsSold ? "Đã bán" : "Đang bán") / @(account.IsActive ? "Hiện" : "Ẩn")</dd>
+            <dt class="font-bold text-zinc-500">Ngày tạo</dt><dd>@account.CreatedAt</dd>
+            <dt class="font-bold text-zinc-500">Cập nhật</dt><dd>@account.UpdatedAt</dd>
+        </dl>
+        <div class="mt-5 space-y-3 text-zinc-300">
+            <p>@account.Description</p>
+            <p>@account.DetailInfo</p>
+        </div>
+        <div class="mt-6 flex justify-end gap-3">
+            <a asp-action="Index" class="rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-black text-white transition hover:bg-white/10">Quay lại</a>
+            <a asp-action="Edit" asp-route-id="@account.Id" class="rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400 px-5 py-2.5 text-sm font-black text-white shadow-xl shadow-indigo-500/20">Sửa</a>
+        </div>
+    </div>
+</section>

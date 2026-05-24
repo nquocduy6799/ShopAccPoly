@@ -1,0 +1,29 @@
+@model LoginVM
+@{
+    ViewData["Title"] = "Dang nhap";
+}
+<section class="grid min-h-[calc(100vh-12rem)] place-items-center px-4 py-12">
+    <form asp-action="Login" method="post" class="w-full max-w-md rounded-3xl border border-white/10 bg-white/[.05] p-7 shadow-2xl shadow-black/30 backdrop-blur-xl">
+        <input asp-for="ReturnUrl" type="hidden" />
+        <p class="text-xs font-black uppercase tracking-[.24em] text-cyan-300">Welcome Back</p>
+        <h1 class="mt-2 text-3xl font-black">Dang nhap</h1>
+        <p class="mt-2 text-sm text-zinc-400">Truy cap vi tien va acc da mua cua ban.</p>
+        <div asp-validation-summary="ModelOnly" class="mt-4 text-sm text-rose-300"></div>
+        <div class="mt-6 space-y-4">
+            <div>
+                <label asp-for="Email" class="mb-2 block text-sm font-bold text-zinc-300">Email</label>
+                <input asp-for="Email" class="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none focus:border-indigo-400" />
+                <span asp-validation-for="Email" class="text-sm text-rose-300"></span>
+            </div>
+            <div>
+                <label asp-for="Password" class="mb-2 block text-sm font-bold text-zinc-300">Mat khau</label>
+                <input asp-for="Password" class="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none focus:border-indigo-400" />
+                <span asp-validation-for="Password" class="text-sm text-rose-300"></span>
+            </div>
+            <label class="flex items-center gap-3 text-sm text-zinc-300"><input asp-for="RememberMe" class="h-5 w-5" /> Ghi nho dang nhap</label>
+        </div>
+        <button class="mt-6 w-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400 px-5 py-3 font-black text-white" type="submit">Dang nhap</button>
+        <p class="mt-5 text-center text-sm text-zinc-400">Chua co tai khoan? <a asp-action="Register" class="font-bold text-cyan-300">Dang ky</a></p>
+    </form>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

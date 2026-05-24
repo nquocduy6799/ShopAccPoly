@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ShopAccPoly Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { ink: '#09090b', panel: '#111113' } } } };
+    </script>
+</head>
+<body class="min-h-screen bg-ink text-white antialiased">
+    <div class="fixed inset-0 -z-10 bg-[radial-gradient(circle_at_15%_15%,rgba(99,102,241,.22),transparent_26rem),radial-gradient(circle_at_88%_5%,rgba(6,182,212,.14),transparent_24rem)]"></div>
+    <div class="grid min-h-screen lg:grid-cols-[280px_1fr]">
+        <aside class="border-b border-white/10 bg-black/30 p-5 backdrop-blur-xl lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-r">
+            <a class="block text-2xl font-black tracking-wide" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">ShopAcc<span class="text-cyan-300">Poly</span></a>
+            <p class="mt-2 text-sm text-zinc-500">Admin control center</p>
+            <nav class="mt-8 grid gap-2 text-sm font-semibold text-zinc-300">
+                <a class="rounded-xl px-4 py-3 transition hover:bg-white/10 hover:text-white" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Dashboard</a>
+                <a class="rounded-xl px-4 py-3 transition hover:bg-white/10 hover:text-white" asp-area="Admin" asp-controller="GameAccounts" asp-action="Index">Quan ly acc game</a>
+                <a class="rounded-xl px-4 py-3 transition hover:bg-white/10 hover:text-white" asp-area="Admin" asp-controller="Categories" asp-action="Index">Danh muc game</a>
+                <a class="rounded-xl px-4 py-3 transition hover:bg-white/10 hover:text-white" asp-area="Admin" asp-controller="TopUps" asp-action="Index">Quan ly the nap</a>
+                <a class="rounded-xl px-4 py-3 transition hover:bg-white/10 hover:text-white" asp-area="Admin" asp-controller="Orders" asp-action="Index">Don mua</a>
+            </nav>
+            <form class="mt-8" asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                <button type="submit" class="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-left text-sm font-bold text-zinc-300 transition hover:bg-rose-500/10 hover:text-rose-200">Dang xuat</button>
+            </form>
+        </aside>
+        <main class="p-4 sm:p-6 lg:p-8">
+            <header class="mb-6 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-black uppercase tracking-[.24em] text-cyan-300">Admin Panel</span>
+                    <h1 class="mt-2 text-3xl font-black text-white">@ViewData["Title"]</h1>
+                </div>
+                <a asp-area="" asp-controller="Home" asp-action="Index" class="rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-white/10">Xem website</a>
+            </header>
+            @if (TempData["Success"] is string success)
+            {
+                <div class="mb-5 rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200">@success</div>
+            }
+            @if (TempData["Error"] is string error)
+            {
+                <div class="mb-5 rounded-xl border border-rose-400/20 bg-rose-400/10 px-4 py-3 text-sm text-rose-200">@error</div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

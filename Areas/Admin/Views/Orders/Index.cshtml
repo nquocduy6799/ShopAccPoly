@@ -1,0 +1,20 @@
+@model IEnumerable<Order>
+@{
+    ViewData["Title"] = "Don mua acc";
+}
+<div class="overflow-x-auto rounded-2xl border border-white/10 bg-white/[.04]">
+    <table class="w-full min-w-[900px] text-left text-sm">
+        <thead class="border-b border-white/10 text-zinc-400"><tr><th class="p-4">Ma don</th><th class="p-4">Nguoi mua</th><th class="p-4">Ma acc</th><th class="p-4">Game</th><th class="p-4">So tien</th><th class="p-4">Trang thai</th><th class="p-4">Thoi gian</th></tr></thead>
+        <tbody class="divide-y divide-white/10">
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td class="p-4 font-bold">@order.OrderCode</td><td class="p-4">@order.User?.Email</td>
+                    <td class="p-4 font-black">@order.GameAccount?.Title</td><td class="p-4">@order.GameAccount?.GameCategory?.Name</td>
+                    <td class="p-4 text-cyan-200">@order.Amount.ToString("N0") d</td><td class="p-4 text-emerald-200">@order.Status</td>
+                    <td class="p-4 text-zinc-400">@order.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

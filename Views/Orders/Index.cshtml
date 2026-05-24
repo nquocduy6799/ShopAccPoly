@@ -1,0 +1,26 @@
+@model IEnumerable<Order>
+@{
+    ViewData["Title"] = "Acc da mua";
+}
+<section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+    <p class="text-xs font-black uppercase tracking-[.24em] text-cyan-300">Orders</p>
+    <h1 class="mt-3 text-4xl font-black">Acc da mua</h1>
+    <div class="mt-7 overflow-x-auto rounded-2xl border border-white/10 bg-white/[.04]">
+        <table class="w-full min-w-[760px] text-left text-sm">
+            <thead class="border-b border-white/10 text-zinc-400"><tr><th class="p-4">Ma don</th><th class="p-4">Ma acc</th><th class="p-4">Game</th><th class="p-4">Gia mua</th><th class="p-4">Thoi gian</th><th class="p-4"></th></tr></thead>
+            <tbody class="divide-y divide-white/10">
+                @foreach (var order in Model)
+                {
+                    <tr>
+                        <td class="p-4 font-bold">@order.OrderCode</td>
+                        <td class="p-4 font-black uppercase">@order.GameAccount?.Title</td>
+                        <td class="p-4">@order.GameAccount?.GameCategory?.Name</td>
+                        <td class="p-4 text-cyan-200">@order.Amount.ToString("N0") d</td>
+                        <td class="p-4 text-zinc-400">@order.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td class="p-4 text-right"><a asp-action="Details" asp-route-id="@order.Id" class="rounded-full border border-white/10 bg-white/5 px-4 py-2 font-bold">Xem acc</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

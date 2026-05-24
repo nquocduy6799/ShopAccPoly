@@ -1,0 +1,35 @@
+@model GameCategory
+
+<form method="post" class="grid gap-4 rounded-2xl border border-white/10 bg-white/[.04] p-5 shadow-2xl shadow-black/20 backdrop-blur">
+    <div asp-validation-summary="ModelOnly" class="text-sm font-semibold text-rose-300"></div>
+    <input asp-for="Id" type="hidden" />
+    <div>
+        <label class="mb-2 block text-sm font-bold text-zinc-300">Tên danh mục</label>
+        <input asp-for="Name" class="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition placeholder:text-zinc-600 focus:border-indigo-400" />
+        <span asp-validation-for="Name" class="text-sm text-rose-300"></span>
+    </div>
+    <div>
+        <label class="mb-2 block text-sm font-bold text-zinc-300">Slug</label>
+        <input asp-for="Slug" class="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition focus:border-indigo-400" />
+    </div>
+    <div>
+        <label class="mb-2 block text-sm font-bold text-zinc-300">Mô tả</label>
+        <textarea asp-for="Description" class="min-h-28 w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition focus:border-indigo-400"></textarea>
+    </div>
+    <div>
+        <label class="mb-2 block text-sm font-bold text-zinc-300">Thumbnail URL</label>
+        <input asp-for="ThumbnailUrl" class="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition focus:border-indigo-400" />
+    </div>
+    <label class="flex items-center gap-3 text-sm font-bold text-zinc-300">
+        <input asp-for="IsActive" class="h-5 w-5 rounded border-white/10 bg-black/30 text-indigo-500" />
+        <span>Hiển thị</span>
+    </label>
+    <div class="flex justify-end gap-3 pt-2">
+        <a asp-action="Index" class="rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-black text-white transition hover:bg-white/10">Quay lại</a>
+        <button type="submit" class="rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400 px-5 py-2.5 text-sm font-black text-white shadow-xl shadow-indigo-500/20">Lưu</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

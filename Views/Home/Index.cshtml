@@ -1,0 +1,58 @@
+@{
+    ViewData["Title"] = "Trang chủ";
+
+    var games = new[]
+    {
+        new
+        {
+            Name = "Free Fire",
+            Description = "Sinh tồn nhịp nhanh, skin súng nổi bật, tài khoản giàu nhân vật và vật phẩm hiếm."
+        },
+        new
+        {
+            Name = "Liên Quân",
+            Description = "MOBA 5v5 tốc độ cao, tướng đa dạng, trang phục đẹp và rank là điểm được săn nhiều."
+        },
+        new
+        {
+            Name = "Valorant",
+            Description = "Bắn súng chiến thuật, nổi bật bởi skin vũ khí, cấp rank và bộ agent đã mở khóa."
+        },
+        new
+        {
+            Name = "CFM",
+            Description = "Đấu súng mobile quen thuộc, kho vũ khí mạnh, báu vật và vật phẩm sưu tầm giá trị."
+        }
+    };
+}
+
+<section class="relative overflow-hidden">
+    <div class="mx-auto grid min-h-[calc(100vh-5rem)] max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[1.05fr_.95fr] lg:px-8">
+        <div class="relative z-10 max-w-2xl">
+            <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-4 py-2 text-sm font-semibold text-cyan-200">
+                70% Minimal Premium · 30% Gaming Neon
+            </div>
+            <h1 class="text-4xl font-black leading-tight text-white sm:text-6xl">
+                ShopAccPoly
+                <span class="block bg-gradient-to-r from-indigo-300 via-white to-cyan-200 bg-clip-text text-transparent">
+                    acc game chất, quản trị gọn.
+                </span>
+            </h1>
+        </div>
+        <div class="relative">
+            <div class="absolute -inset-4 rounded-[2rem] bg-gradient-to-r from-indigo-500/30 to-cyan-400/20 blur-2xl"></div>
+            <img src="~/images/banner.png" alt="ShopAccPoly banner" class="relative h-[360px] w-full rounded-3xl border border-white/10 object-cover shadow-2xl shadow-black/50 sm:h-[520px]" />
+        </div>
+    </div>
+</section>
+
+<section class="mx-auto grid max-w-7xl gap-4 px-4 pb-16 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+    @foreach (var game in games)
+    {
+        <article class="rounded-2xl border border-white/10 bg-white/[.04] p-5 shadow-xl shadow-black/20 backdrop-blur transition hover:-translate-y-1 hover:border-cyan-300/30">
+            <p class="text-sm font-semibold uppercase tracking-wide text-cyan-200">Danh mục</p>
+            <h2 class="mt-2 text-2xl font-black text-white">@game.Name</h2>
+            <p class="mt-3 text-sm leading-6 text-zinc-400">@game.Description</p>
+        </article>
+    }
+</section>

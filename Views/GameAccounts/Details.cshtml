@@ -1,0 +1,42 @@
+@model GameAccount
+@{
+    ViewData["Title"] = Model.Title;
+}
+<section class="mx-auto grid max-w-7xl gap-6 px-4 py-10 sm:px-6 lg:grid-cols-[1.08fr_.92fr] lg:px-8">
+    <div>
+        <div class="overflow-hidden rounded-3xl border border-white/10 bg-white/[.04] p-4">
+            @if (!string.IsNullOrWhiteSpace(Model.ThumbnailUrl))
+            {
+                <img src="@Model.ThumbnailUrl" alt="@Model.Title" class="max-h-[520px] w-full rounded-2xl object-cover" />
+            }
+            <div class="mt-4 grid grid-cols-3 gap-3">
+                @foreach (var image in Model.Images.Where(image => !image.IsThumbnail))
+                {
+                    <img src="@image.ImageUrl" alt="@Model.Title" class="aspect-[4/3] w-full rounded-xl object-cover" />
+                }
+            </div>
+        </div>
+    </div>
+    <div class="rounded-3xl border border-white/10 bg-white/[.04] p-6">
+        <div class="flex items-center gap-2">
+            <span class="rounded-full bg-cyan-400/10 px-3 py-1 text-xs font-black text-cyan-200">@Model.GameCategory?.Name</span>
+            @if (Model.IsHot) { <span class="rounded-full bg-orange-400/15 px-3 py-1 text-xs font-black text-orange-200">HOT</span> }
+        </div>
+        <p class="mt-6 text-xs font-black uppercase tracking-[.18em] text-zinc-500">Ma so acc</p>
+        <h1 class="mt-2 text-4xl font-black uppercase">@Model.Title</h1>
+        <div class="mt-6 rounded-2xl border border-cyan-300/15 bg-cyan-300/[.06] p-5">
+            <p class="text-sm text-zinc-400">Gia ban</p>
+            <p class="mt-1 text-4xl font-black text-cyan-200">@Model.Price.ToString("N0") d</p>
+        </div>
+        <dl class="mt-6 grid grid-cols-[155px_1fr] gap-3 text-sm">
+            <dt class="font-bold text-zinc-500">Phuong thuc login</dt><dd>@Model.LoginType</dd>
+            <dt class="font-bold text-zinc-500">Trang thai</dt><dd class="font-bold text-emerald-300">Dang ban</dd>
+        </dl>
+        <div class="mt-6 space-y-3 text-sm leading-7 text-zinc-300">
+            <p>@Model.Description</p>
+            <p>@Model.DetailInfo</p>
+        </div>
+        <a asp-controller="Checkout" asp-action="Buy" asp-route-gameAccountId="@Model.Id" class="mt-8 flex w-full justify-center rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400 px-6 py-4 font-black shadow-xl shadow-indigo-500/20">Mua ngay</a>
+        <p class="mt-4 text-center text-xs text-zinc-500">Thong tin dang nhap chi duoc hien thi sau khi mua thanh cong.</p>
+    </div>
+</section>

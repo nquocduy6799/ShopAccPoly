@@ -1,0 +1,37 @@
+@model PublicGameAccountIndexVM
+@{
+    ViewData["Title"] = "Acc dang ban";
+}
+<section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="mb-8">
+        <p class="text-xs font-black uppercase tracking-[.24em] text-cyan-300">Marketplace</p>
+        <h1 class="mt-3 text-4xl font-black">Acc game dang ban</h1>
+        <p class="mt-3 text-zinc-400">Chon acc theo game, phuong thuc dang nhap va muc gia phu hop.</p>
+    </div>
+    <form method="get" class="mb-7 grid gap-3 rounded-2xl border border-white/10 bg-white/[.04] p-4 md:grid-cols-[1fr_210px_190px_auto_auto]">
+        <input name="search" value="@Model.Search" placeholder="Tim ma so acc..." class="rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none focus:border-indigo-400" />
+        <select name="categoryId" asp-items="Model.Categories" class="rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none">
+            <option value="">Tat ca game</option>
+        </select>
+        <select name="sort" class="rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none">
+            <option value="">Moi nhat</option>
+            <option value="price-asc" selected="@(Model.Sort == "price-asc")">Gia tang dan</option>
+            <option value="price-desc" selected="@(Model.Sort == "price-desc")">Gia giam dan</option>
+        </select>
+        <label class="flex items-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-sm"><input type="checkbox" name="hotOnly" value="true" checked="@Model.HotOnly" /> Hot</label>
+        <button class="rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-400 px-5 py-3 font-black" type="submit">Loc</button>
+    </form>
+    @if (Model.Accounts.Count == 0)
+    {
+        <div class="rounded-2xl border border-white/10 bg-white/[.04] p-12 text-center text-zinc-400">Chua co acc dang ban phu hop.</div>
+    }
+    else
+    {
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            @foreach (var account in Model.Accounts)
+            {
+                <partial name="_PublicAccountCard" model="account" />
+            }
+        </div>
+    }
+</section>

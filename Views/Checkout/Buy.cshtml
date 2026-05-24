@@ -1,0 +1,30 @@
+@model BuyConfirmationVM
+@{
+    ViewData["Title"] = "Xac nhan mua acc";
+}
+<section class="mx-auto max-w-xl px-4 py-12">
+    <div class="rounded-3xl border border-white/10 bg-white/[.05] p-7 shadow-2xl shadow-black/20">
+        <p class="text-xs font-black uppercase tracking-[.24em] text-cyan-300">Checkout</p>
+        <h1 class="mt-3 text-3xl font-black">Xac nhan mua acc</h1>
+        <dl class="mt-7 grid grid-cols-[155px_1fr] gap-4 text-sm">
+            <dt class="text-zinc-500">Ma acc</dt><dd class="font-black uppercase">@Model.Account.Title</dd>
+            <dt class="text-zinc-500">Game</dt><dd>@Model.Account.GameCategory?.Name</dd>
+            <dt class="text-zinc-500">Gia</dt><dd class="font-black text-cyan-200">@Model.Account.Price.ToString("N0") d</dd>
+            <dt class="text-zinc-500">So du hien tai</dt><dd>@Model.Balance.ToString("N0") d</dd>
+            <dt class="text-zinc-500">Sau khi mua</dt><dd class="font-bold @(Model.CanBuy ? "text-emerald-300" : "text-rose-300")">@Model.RemainingBalance.ToString("N0") d</dd>
+        </dl>
+        @if (Model.CanBuy)
+        {
+            <form asp-action="ConfirmBuy" method="post" class="mt-8">
+                <input type="hidden" name="gameAccountId" value="@Model.Account.Id" />
+                <button type="submit" class="w-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400 px-6 py-4 font-black">Xac nhan mua</button>
+            </form>
+        }
+        else
+        {
+            <p class="mt-7 rounded-xl border border-rose-400/20 bg-rose-400/10 p-4 text-sm text-rose-200">So du cua ban khong du de mua acc nay.</p>
+            <a asp-controller="Wallet" asp-action="TopUp" class="mt-4 flex w-full justify-center rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400 px-6 py-4 font-black">Nap tien ngay</a>
+        }
+        <a asp-controller="GameAccounts" asp-action="Details" asp-route-id="@Model.Account.Id" class="mt-4 flex justify-center text-sm font-bold text-zinc-400">Quay lai chi tiet</a>
+    </div>
+</section>

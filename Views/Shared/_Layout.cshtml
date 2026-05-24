@@ -1,0 +1,65 @@
+@using Microsoft.AspNetCore.Identity
+@using ShopAccPoly.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+@{
+    var currentUser = SignInManager.IsSignedIn(User) ? await UserManager.GetUserAsync(User) : null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ShopAccPoly</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { ink: '#09090b', panel: '#111113', cyanGlow: '#06b6d4' } } } };
+    </script>
+</head>
+<body class="min-h-screen bg-ink text-white antialiased">
+    <div class="fixed inset-0 -z-10 bg-[radial-gradient(circle_at_12%_18%,rgba(99,102,241,.25),transparent_28rem),radial-gradient(circle_at_84%_8%,rgba(6,182,212,.18),transparent_24rem)]"></div>
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-ink/80 backdrop-blur-xl">
+        <nav class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+            <a class="text-xl font-black tracking-wide text-white" asp-controller="Home" asp-action="Index">ShopAcc<span class="text-cyanGlow">Poly</span></a>
+            <div class="flex flex-wrap items-center gap-2 text-sm text-zinc-300">
+                <a class="rounded-full px-4 py-2 transition hover:bg-white/10 hover:text-white" asp-controller="Home" asp-action="Index">Trang chu</a>
+                <a class="rounded-full px-4 py-2 transition hover:bg-white/10 hover:text-white" asp-controller="GameAccounts" asp-action="Index">Acc game</a>
+                <a class="rounded-full px-4 py-2 transition hover:bg-white/10 hover:text-white" asp-controller="Wallet" asp-action="TopUp">Nap tien</a>
+                @if (currentUser is not null)
+                {
+                    <a class="rounded-full border border-emerald-300/20 bg-emerald-400/10 px-4 py-2 font-bold text-emerald-200" asp-controller="Wallet" asp-action="Index">@currentUser.Balance.ToString("N0") d</a>
+                    <a class="rounded-full px-4 py-2 transition hover:bg-white/10" asp-controller="Orders" asp-action="Index">Acc da mua</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a class="rounded-full px-4 py-2 transition hover:bg-white/10" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Admin</a>
+                    }
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        <button class="rounded-full border border-white/10 bg-white/5 px-4 py-2 font-bold text-white hover:bg-white/10" type="submit">Dang xuat</button>
+                    </form>
+                }
+                else
+                {
+                    <a class="rounded-full px-4 py-2 transition hover:bg-white/10 hover:text-white" asp-controller="Account" asp-action="Register">Dang ky</a>
+                    <a class="rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400 px-4 py-2 font-bold text-white shadow-lg shadow-indigo-500/20" asp-controller="Account" asp-action="Login">Dang nhap</a>
+                }
+            </div>
+        </nav>
+    </header>
+    <main>
+        @if (TempData["Success"] is string success)
+        {
+            <div class="mx-auto mt-5 max-w-7xl rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200">@success</div>
+        }
+        @if (TempData["Error"] is string error)
+        {
+            <div class="mx-auto mt-5 max-w-7xl rounded-xl border border-rose-400/20 bg-rose-400/10 px-4 py-3 text-sm text-rose-200">@error</div>
+        }
+        @RenderBody()
+    </main>
+    <footer class="border-t border-white/10 py-8 text-center text-sm text-zinc-500">
+        <div class="mx-auto max-w-7xl px-4">&copy; 2026 ShopAccPoly. Premium game accounts.</div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

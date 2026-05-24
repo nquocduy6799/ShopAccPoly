@@ -1,0 +1,72 @@
+@model GameAccountIndexVM
+@{
+    ViewData["Title"] = "Quản lý acc game";
+}
+
+<form method="get" class="mb-4 grid gap-3 rounded-2xl border border-white/10 bg-white/[.04] p-4 shadow-2xl shadow-black/20 backdrop-blur md:grid-cols-[1fr_220px_220px_auto_auto]">
+    <input name="search" value="@Model.Search" placeholder="Tìm mã số acc..." class="rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition placeholder:text-zinc-600 focus:border-indigo-400" />
+    <select name="categoryId" asp-items="Model.Categories" class="rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition focus:border-indigo-400">
+        <option value="">Tất cả game</option>
+    </select>
+    <select name="status" class="rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition focus:border-indigo-400">
+        <option value="">Tất cả trạng thái</option>
+        <option value="available" selected="@(Model.Status == "available")">Đang bán</option>
+        <option value="sold" selected="@(Model.Status == "sold")">Đã bán</option>
+        <option value="hidden" selected="@(Model.Status == "hidden")">Ẩn</option>
+        <option value="hot" selected="@(Model.Status == "hot")">Hot</option>
+    </select>
+    <button type="submit" class="rounded-xl border border-white/10 bg-white/5 px-5 py-3 font-black text-white transition hover:bg-white/10">Lọc</button>
+    <a asp-action="Create" class="rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-400 px-5 py-3 text-center font-black text-white shadow-xl shadow-indigo-500/20">Thêm acc</a>
+</form>
+
+<div class="overflow-hidden rounded-2xl border border-white/10 bg-white/[.04] shadow-2xl shadow-black/20 backdrop-blur">
+    <div class="overflow-x-auto">
+        <table class="w-full min-w-[900px] text-left">
+            <thead class="border-b border-white/10 text-xs uppercase tracking-wide text-zinc-400">
+                <tr>
+                    <th class="px-5 py-4">Ảnh</th>
+                    <th class="px-5 py-4">Mã số acc</th>
+                    <th class="px-5 py-4">Game</th>
+                    <th class="px-5 py-4">Tiền VND</th>
+                    <th class="px-5 py-4">Trạng thái</th>
+                    <th class="px-5 py-4 text-right">Hành động</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10">
+            @foreach (var item in Model.Accounts)
+            {
+                <tr class="text-sm text-zinc-200">
+                    <td class="px-5 py-4">
+                        @if (!string.IsNullOrWhiteSpace(item.ThumbnailUrl))
+                        {
+                            <img class="h-14 w-20 rounded-xl object-cover" src="@item.ThumbnailUrl" alt="@item.Title" />
+                        }
+                        else
+                        {
+                            <div class="h-14 w-20 rounded-xl bg-white/5"></div>
+                        }
+                    </td>
+                    <td class="px-5 py-4 font-black uppercase text-white">@item.Title</td>
+                    <td class="px-5 py-4 text-zinc-300">@item.GameCategoryName</td>
+                    <td class="px-5 py-4 font-black text-cyan-200">@item.Price.ToString("N0") đ</td>
+                    <td class="px-5 py-4">
+                        <div class="flex flex-wrap gap-1.5">
+                            @if (item.IsHot) { <span class="rounded-full bg-orange-400/15 px-3 py-1 text-xs font-black text-orange-200">Hot</span> }
+                            <span class="rounded-full px-3 py-1 text-xs font-black @(item.IsSold ? "bg-zinc-400/15 text-zinc-300" : "bg-emerald-400/15 text-emerald-200")">@(item.IsSold ? "Đã bán" : "Đang bán")</span>
+                            @if (!item.IsActive) { <span class="rounded-full bg-indigo-400/15 px-3 py-1 text-xs font-black text-indigo-200">Ẩn</span> }
+                        </div>
+                    </td>
+                    <td class="px-5 py-4">
+                        <div class="flex flex-wrap justify-end gap-2">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 font-bold transition hover:bg-white/10">Chi tiết</a>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 font-bold transition hover:bg-white/10">Sửa</a>
+                            <form asp-action="ToggleHot" asp-route-id="@item.Id" method="post"><button type="submit" class="rounded-full border border-orange-300/20 bg-orange-400/10 px-3 py-1.5 font-bold text-orange-100">Hot</button></form>
+                            <form asp-action="ToggleActive" asp-route-id="@item.Id" method="post"><button type="submit" class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 font-bold">@(item.IsActive ? "Ẩn" : "Hiện")</button></form>
+                        </div>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

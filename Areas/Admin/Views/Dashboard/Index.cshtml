@@ -1,0 +1,27 @@
+@model DashboardVM
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+    <div class="rounded-2xl border border-white/10 bg-white/[.04] p-5 shadow-2xl shadow-black/20 backdrop-blur">
+        <span class="text-sm font-semibold text-zinc-400">Tổng acc</span>
+        <strong class="mt-3 block text-4xl font-black">@Model.TotalAccounts</strong>
+    </div>
+    <div class="rounded-2xl border border-white/10 bg-white/[.04] p-5 shadow-2xl shadow-black/20 backdrop-blur">
+        <span class="text-sm font-semibold text-zinc-400">Đang bán</span>
+        <strong class="mt-3 block text-4xl font-black text-emerald-300">@Model.AvailableAccounts</strong>
+    </div>
+    <div class="rounded-2xl border border-white/10 bg-white/[.04] p-5 shadow-2xl shadow-black/20 backdrop-blur">
+        <span class="text-sm font-semibold text-zinc-400">Đã bán</span>
+        <strong class="mt-3 block text-4xl font-black text-zinc-300">@Model.SoldAccounts</strong>
+    </div>
+    <div class="rounded-2xl border border-white/10 bg-white/[.04] p-5 shadow-2xl shadow-black/20 backdrop-blur">
+        <span class="text-sm font-semibold text-zinc-400">Acc hot</span>
+        <strong class="mt-3 block text-4xl font-black text-orange-300">@Model.HotAccounts</strong>
+    </div>
+    <div class="rounded-2xl border border-white/10 bg-white/[.04] p-5 shadow-2xl shadow-black/20 backdrop-blur">
+        <span class="text-sm font-semibold text-zinc-400">Danh mục</span>
+        <strong class="mt-3 block text-4xl font-black text-cyan-300">@Model.CategoryCount</strong>
+    </div>
+</section>

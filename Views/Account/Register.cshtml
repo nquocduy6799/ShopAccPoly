@@ -1,0 +1,19 @@
+@model RegisterVM
+@{
+    ViewData["Title"] = "Dang ky";
+}
+<section class="grid min-h-[calc(100vh-12rem)] place-items-center px-4 py-12">
+    <form asp-action="Register" method="post" class="w-full max-w-md rounded-3xl border border-white/10 bg-white/[.05] p-7 shadow-2xl shadow-black/30 backdrop-blur-xl">
+        <p class="text-xs font-black uppercase tracking-[.24em] text-cyan-300">New Member</p>
+        <h1 class="mt-2 text-3xl font-black">Tao tai khoan</h1>
+        <div asp-validation-summary="ModelOnly" class="mt-4 text-sm text-rose-300"></div>
+        <div class="mt-6 space-y-4">
+            <div><label asp-for="FullName" class="mb-2 block text-sm font-bold text-zinc-300">Ho ten</label><input asp-for="FullName" class="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none focus:border-indigo-400" /><span asp-validation-for="FullName" class="text-sm text-rose-300"></span></div>
+            <div><label asp-for="Email" class="mb-2 block text-sm font-bold text-zinc-300">Email</label><input asp-for="Email" class="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none focus:border-indigo-400" /><span asp-validation-for="Email" class="text-sm text-rose-300"></span></div>
+            <div><label asp-for="Password" class="mb-2 block text-sm font-bold text-zinc-300">Mat khau</label><input asp-for="Password" class="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none focus:border-indigo-400" /><span asp-validation-for="Password" class="text-sm text-rose-300"></span></div>
+            <div><label asp-for="ConfirmPassword" class="mb-2 block text-sm font-bold text-zinc-300">Xac nhan mat khau</label><input asp-for="ConfirmPassword" class="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none focus:border-indigo-400" /><span asp-validation-for="ConfirmPassword" class="text-sm text-rose-300"></span></div>
+        </div>
+        <button class="mt-6 w-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400 px-5 py-3 font-black text-white" type="submit">Dang ky</button>
+    </form>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

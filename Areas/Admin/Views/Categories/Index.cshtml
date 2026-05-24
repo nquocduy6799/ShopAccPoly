@@ -1,0 +1,43 @@
+@model IEnumerable<GameCategory>
+@{
+    ViewData["Title"] = "Danh mục game";
+}
+
+<div class="mb-4 flex justify-end">
+    <a asp-action="Create" class="rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400 px-5 py-2.5 text-sm font-black text-white shadow-xl shadow-indigo-500/20 transition hover:scale-[1.02]">Thêm danh mục</a>
+</div>
+
+<div class="overflow-hidden rounded-2xl border border-white/10 bg-white/[.04] shadow-2xl shadow-black/20 backdrop-blur">
+    <div class="overflow-x-auto">
+        <table class="w-full min-w-[720px] text-left">
+            <thead class="border-b border-white/10 text-xs uppercase tracking-wide text-zinc-400">
+                <tr>
+                    <th class="px-5 py-4">Tên</th>
+                    <th class="px-5 py-4">Slug</th>
+                    <th class="px-5 py-4">Trạng thái</th>
+                    <th class="px-5 py-4 text-right">Hành động</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10">
+            @foreach (var item in Model)
+            {
+                <tr class="text-sm text-zinc-200">
+                    <td class="px-5 py-4 font-bold text-white">@item.Name</td>
+                    <td class="px-5 py-4 text-zinc-400">@item.Slug</td>
+                    <td class="px-5 py-4">
+                        <span class="rounded-full px-3 py-1 text-xs font-black @(item.IsActive ? "bg-emerald-400/15 text-emerald-200" : "bg-zinc-400/15 text-zinc-300")">@(item.IsActive ? "Hiện" : "Ẩn")</span>
+                    </td>
+                    <td class="px-5 py-4">
+                        <div class="flex justify-end gap-2">
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 font-bold transition hover:bg-white/10">Sửa</a>
+                            <form asp-action="ToggleActive" asp-route-id="@item.Id" method="post">
+                                <button type="submit" class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 font-bold transition hover:bg-white/10">@(item.IsActive ? "Ẩn" : "Hiện")</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

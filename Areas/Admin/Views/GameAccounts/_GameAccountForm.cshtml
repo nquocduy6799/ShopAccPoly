@@ -1,0 +1,204 @@
+@model GameAccountCreateVM
+@{
+    var editModel = Model as GameAccountEditVM;
+    const string inputClass = "w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition placeholder:text-zinc-600 focus:border-indigo-400";
+    const string labelClass = "mb-2 block text-sm font-bold text-zinc-300";
+    var priceDisplay = Model.Price > 0 ? Model.Price.ToString("N0").Replace(",", ".") : string.Empty;
+}
+
+<form method="post" enctype="multipart/form-data" class="grid gap-5 rounded-2xl border border-white/10 bg-white/[.04] p-5 shadow-2xl shadow-black/20 backdrop-blur lg:grid-cols-2">
+    <div asp-validation-summary="ModelOnly" class="text-sm font-semibold text-rose-300 lg:col-span-2"></div>
+    @if (editModel is not null)
+    {
+        <input name="Id" value="@editModel.Id" type="hidden" />
+    }
+    <div>
+        <label class="@labelClass">Mã số acc</label>
+        <input asp-for="Title" class="@inputClass uppercase opacity-80" readonly />
+        <span asp-validation-for="Title" class="text-sm text-rose-300"></span>
+    </div>
+    <div>
+        <label class="@labelClass">Danh mục</label>
+        <select asp-for="GameCategoryId" asp-items="Model.Categories" class="@inputClass">
+            <option value="">Chọn game</option>
+        </select>
+        <span asp-validation-for="GameCategoryId" class="text-sm text-rose-300"></span>
+    </div>
+    <div>
+        <label class="@labelClass">Tiền VND</label>
+        <input id="PriceDisplay" value="@priceDisplay" class="@inputClass" inputmode="numeric" placeholder="Ví dụ: 150.000" autocomplete="off" />
+        <input asp-for="Price" type="hidden" />
+        <span asp-validation-for="Price" class="text-sm text-rose-300"></span>
+    </div>
+    <div>
+        <label class="@labelClass">Phương thức đăng nhập</label>
+        <select asp-for="LoginType" class="@inputClass" data-current-login-type="@Model.LoginType">
+            <option value="">Chọn danh mục trước</option>
+        </select>
+        <span asp-validation-for="LoginType" class="text-sm text-rose-300"></span>
+    </div>
+    <div>
+        <label class="@labelClass">Tài khoản acc</label>
+        <input asp-for="AccountUsername" class="@inputClass" autocomplete="off" placeholder="@(editModel?.HasStoredCredentials == true ? "Để trống để giữ nguyên tài khoản hiện tại" : null)" />
+        <span asp-validation-for="AccountUsername" class="text-sm text-rose-300"></span>
+    </div>
+    <div>
+        <label class="@labelClass">Mật khẩu acc</label>
+        <input asp-for="AccountPassword" type="password" autocomplete="new-password" class="@inputClass" placeholder="@(editModel?.HasStoredCredentials == true ? "Để trống để giữ nguyên mật khẩu hiện tại" : null)" />
+        <span asp-validation-for="AccountPassword" class="text-sm text-rose-300"></span>
+    </div>
+    <div>
+        <label class="@labelClass">Ảnh đại diện</label>
+        @if (!string.IsNullOrWhiteSpace(editModel?.ExistingThumbnailUrl))
+        {
+            <img class="mb-3 h-32 w-48 rounded-xl object-cover" src="@editModel.ExistingThumbnailUrl" alt="Thumbnail hiện tại" />
+        }
+        <input asp-for="ThumbnailFile" class="@inputClass" type="file" accept=".jpg,.jpeg,.png,.webp" />
+        <span asp-validation-for="ThumbnailFile" class="text-sm text-rose-300"></span>
+    </div>
+    <div class="lg:col-span-2">
+        <label class="@labelClass">Mô tả ngắn</label>
+        <textarea asp-for="Description" class="@inputClass min-h-28"></textarea>
+    </div>
+    <div class="lg:col-span-2">
+        <label class="@labelClass">Thông tin chi tiết</label>
+        <textarea asp-for="DetailInfo" class="@inputClass min-h-36"></textarea>
+    </div>
+    <div class="lg:col-span-2">
+        <label class="@labelClass">Ảnh chi tiết</label>
+        <input asp-for="ImageFiles" class="@inputClass" type="file" multiple accept=".jpg,.jpeg,.png,.webp" />
+    </div>
+    @if (editModel?.ExistingImages.Count > 0)
+    {
+        <div class="grid gap-3 sm:grid-cols-2 lg:col-span-2 xl:grid-cols-4">
+            @foreach (var image in editModel.ExistingImages)
+            {
+                <label class="rounded-2xl border border-white/10 bg-black/20 p-3">
+                    <img src="@image.ImageUrl" alt="Ảnh chi tiết" class="aspect-[4/3] w-full rounded-xl object-cover" />
+                    <span class="mt-3 flex items-center gap-2 text-sm font-bold text-zinc-300">
+                        <input type="checkbox" name="DeleteImageIds" value="@image.Id" class="h-5 w-5" />
+                        Xóa ảnh này
+                    </span>
+                </label>
+            }
+        </div>
+    }
+    <label class="flex items-center gap-3 text-sm font-bold text-zinc-300">
+        <input asp-for="IsHot" class="h-5 w-5" />
+        <span>Acc hot</span>
+    </label>
+    <label class="flex items-center gap-3 text-sm font-bold text-zinc-300">
+        <input asp-for="IsActive" class="h-5 w-5" />
+        <span>Hiển thị</span>
+    </label>
+    @if (editModel is not null)
+    {
+        <label class="flex items-center gap-3 text-sm font-bold text-zinc-300">
+            <input name="IsSold" type="checkbox" value="true" checked="@editModel.IsSold" class="h-5 w-5" />
+            <input name="IsSold" type="hidden" value="false" />
+            <span>Đã bán</span>
+        </label>
+    }
+    <div class="flex justify-end gap-3 lg:col-span-2">
+        <a asp-action="Index" class="rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-black text-white transition hover:bg-white/10">Quay lại</a>
+        <button type="submit" class="rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400 px-5 py-2.5 text-sm font-black text-white shadow-xl shadow-indigo-500/20">Lưu acc</button>
+    </div>
+</form>
+
+<script>
+    (() => {
+        const visibleInput = document.getElementById('PriceDisplay');
+        const hiddenInput = document.getElementById('Price');
+
+        if (visibleInput && hiddenInput) {
+            const formatVnd = (value) => {
+                const digits = value.replace(/\D/g, '');
+                return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+            };
+
+            const syncPrice = () => {
+                const digits = visibleInput.value.replace(/\D/g, '');
+                visibleInput.value = formatVnd(digits);
+                hiddenInput.value = digits;
+            };
+
+            visibleInput.addEventListener('input', syncPrice);
+            visibleInput.closest('form')?.addEventListener('submit', syncPrice);
+            syncPrice();
+        }
+
+        const categorySelect = document.getElementById('GameCategoryId');
+        const loginTypeSelect = document.getElementById('LoginType');
+
+        if (!categorySelect || !loginTypeSelect) {
+            return;
+        }
+
+        const methodsByGame = {
+            'free fire': ['Acc Facebook', 'Acc Google', 'Acc VK'],
+            'lien quan': ['Acc Garena', 'Acc Google'],
+            'liên quân': ['Acc Garena', 'Acc Google'],
+            'valorant': ['Google (liên kết Riot)'],
+            'cfm': ['Google']
+        };
+
+        const normalizeText = (value) => value
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .trim();
+
+        const getMethods = () => {
+            const selectedText = categorySelect.options[categorySelect.selectedIndex]?.text ?? '';
+            const normalized = normalizeText(selectedText);
+
+            if (normalized.includes('free fire')) {
+                return methodsByGame['free fire'];
+            }
+
+            if (normalized.includes('lien quan')) {
+                return methodsByGame['lien quan'];
+            }
+
+            if (normalized.includes('valorant')) {
+                return methodsByGame.valorant;
+            }
+
+            if (normalized.includes('cfm')) {
+                return methodsByGame.cfm;
+            }
+
+            return [];
+        };
+
+        const renderLoginMethods = () => {
+            const currentValue = loginTypeSelect.dataset.currentLoginType || loginTypeSelect.value;
+            const methods = getMethods();
+            loginTypeSelect.innerHTML = '';
+
+            const placeholder = document.createElement('option');
+            placeholder.value = '';
+            placeholder.textContent = methods.length ? 'Chọn phương thức đăng nhập' : 'Chọn danh mục trước';
+            loginTypeSelect.appendChild(placeholder);
+
+            methods.forEach((method) => {
+                const option = document.createElement('option');
+                option.value = method;
+                option.textContent = method;
+                option.selected = currentValue === method;
+                loginTypeSelect.appendChild(option);
+            });
+
+            if (!methods.includes(currentValue)) {
+                loginTypeSelect.value = '';
+            }
+        };
+
+        categorySelect.addEventListener('change', () => {
+            loginTypeSelect.dataset.currentLoginType = '';
+            renderLoginMethods();
+        });
+
+        renderLoginMethods();
+    })();
+</script>

@@ -1,0 +1,32 @@
+@model IEnumerable<CardTopUpRequest>
+@{
+    ViewData["Title"] = "Quan ly the nap";
+}
+<div class="mb-5 flex flex-wrap gap-2 text-sm">
+    <a asp-action="Index" class="rounded-full border border-white/10 bg-white/5 px-4 py-2">Tat ca</a>
+    <a asp-action="Index" asp-route-status="Pending" class="rounded-full border border-amber-300/20 bg-amber-400/10 px-4 py-2 text-amber-200">Pending</a>
+    <a asp-action="Index" asp-route-status="Approved" class="rounded-full border border-emerald-300/20 bg-emerald-400/10 px-4 py-2 text-emerald-200">Approved</a>
+</div>
+<div class="overflow-x-auto rounded-2xl border border-white/10 bg-white/[.04]">
+    <table class="w-full min-w-[900px] text-left text-sm">
+        <thead class="border-b border-white/10 text-zinc-400"><tr><th class="p-4">User</th><th class="p-4">The</th><th class="p-4">Menh gia</th><th class="p-4">Thong tin che</th><th class="p-4">Trang thai</th><th class="p-4"></th></tr></thead>
+        <tbody class="divide-y divide-white/10">
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="p-4">@item.User?.Email</td><td class="p-4 font-bold">@item.Telco</td><td class="p-4 text-cyan-200">@item.DeclaredAmount.ToString("N0") d</td>
+                    <td class="p-4 text-zinc-400">@item.SerialMasked / @item.PinMasked</td><td class="p-4">@item.Status</td>
+                    <td class="p-4">
+                        @if (item.Status == "Pending")
+                        {
+                            <div class="flex justify-end gap-2">
+                                <form asp-action="Approve" asp-route-id="@item.Id" method="post"><button class="rounded-full bg-emerald-500 px-4 py-2 font-bold" type="submit">Duyet</button></form>
+                                <form asp-action="Reject" asp-route-id="@item.Id" method="post"><button class="rounded-full bg-rose-500/20 px-4 py-2 font-bold text-rose-200" type="submit">Tu choi</button></form>
+                            </div>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
